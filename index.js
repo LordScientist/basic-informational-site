@@ -1,32 +1,44 @@
-const path = require('path');
+const fs = require('fs');
 const port = 8080;
 const http = require('http');
 
 const server = http.createServer((req,res) =>{
+
+    function readFile(file,statusCode = 200){
+    fs.readFile(file,(err,data) =>{
+        if(err)
+            {
+               res.writeHead(500,{'Content-Type':'text/plain'});
+                res.end('Something went wrong');
+                return; 
+            }
+
+            res.writeHead(statusCode,{'Content-Type': 'text/html'});
+            res.end(data);  
+    })
+    }
+
     if(req.url === "/")
         {
-            res.writeHead(200,{'Content-Type': 'text/html'});
-            res.end('Hello World');
+         readFile("index.html");   
         }
 
     else if(req.url === "/about")
             {
-                res.writeHead(200,{'Content-Type': 'text/html'});
-                res.end('About Page');
+                readFile("about.html");                
             }
 
     else if(req.url === "/contact-me")
         {
-            res.writeHead(200,{'Content-Type': 'text/html'});
-            res.end('Contact Me Page');
+            readFile("contact-me.html");
         }
 
     else
         {
-            res.writeHead(404,{'Content-Type': 'text/html'});
-            res.end('404 Page');
+            readFile("404.html",404);
         }
     
 })
 
-server.listen(port,() => {console.log("Server running")})
+server.listen(port,() => {console.log("Server running")});
+
