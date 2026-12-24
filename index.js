@@ -36,8 +36,7 @@ const server = http.createServer((req,res) =>{
     else
         {
             readFile("404.html",404);
-        }
-    
+        } 
 })
 
 server.listen(port,() => {console.log("Server running")});
